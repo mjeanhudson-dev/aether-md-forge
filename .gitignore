@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.exe
+.venv/
+.DS_Store
+Thumbs.db
+dist/*
+!dist/Aether-MD-Forge-Portable.html

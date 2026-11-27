@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aether MD Forge</title>
+<link rel="icon" type="image/svg+xml" href="assets/aether-forge-logo.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="menubar" role="menubar">
+  <div class="brand"><img class="brand-logo" src="assets/aether-forge-logo.svg" alt="" width="20" height="20"> Aether MD Forge</div>
+  <div class="menu" data-menu="file"><button class="menu-title" role="menuitem">File</button>
+    <div class="menu-panel" role="menu" hidden>
+      <button role="menuitem" data-act="pick">Open files…</button>
+      <button role="menuitem" data-act="paste-note">Paste as new note <kbd>Ctrl+V</kbd></button>
+      <hr>
+      <button role="menuitem" data-act="save">Save .md <kbd>Ctrl+S</kbd></button>
+      <button role="menuitem" data-act="export-html">Export offline .html</button>
+      <button role="menuitem" data-act="export-plate">Export .agp.png plate</button>
+      <hr>
+      <button role="menuitem" data-act="clear-files">Clear files</button>
+    </div></div>
+  <div class="menu" data-menu="edit"><button class="menu-title" role="menuitem">Edit</button>
+    <div class="menu-panel" role="menu" hidden>
+      <button role="menuitem" data-act="undo">Undo <kbd>Ctrl+Z</kbd></button>
+      <button role="menuitem" data-act="redo">Redo <kbd>Ctrl+Y</kbd></button>
+      <hr>
+      <button role="menuitem" data-act="cut">Cut <kbd>Ctrl+X</kbd></button>
+      <button role="menuitem" data-act="copy-sel">Copy selection <kbd>Ctrl+C</kbd></button>
+      <button role="menuitem" data-act="paste-ed">Paste <kbd>Ctrl+V</kbd></button>
+      <button role="menuitem" data-act="select-all">Select all <kbd>Ctrl+A</kbd></button>
+      <hr>
+      <button role="menuitem" data-act="fix-typos">Fix all typos</button>
+      <button role="menuitem" data-act="repair">Repair fences &amp; whitespace</button>
+    </div></div>
+  <div class="menu" data-menu="view"><button class="menu-title" role="menuitem">View</button>
+    <div class="menu-panel" role="menu" hidden>
+      <button role="menuitem" data-act="view-markdown">Markdown</button>
+      <button role="menuitem" data-act="view-split">Split (editor + preview)</button>
+      <button role="menuitem" data-act="view-preview">Preview</button>
+      <button role="menuitem" data-act="view-diagnostics">Diagnostics</button>
+      <hr>
+      <button role="menuitem" data-act="toggle-sidebar">Toggle files sidebar</button>
+      <button role="menuitem" data-act="toggle-inspector">Toggle inspector</button>
+      <button role="menuitem" data-act="toggle-dock">Toggle issues dock</button>
+      <button role="menuitem" data-act="toggle-wrap">Toggle word wrap</button>
+      <button role="menuitem" data-act="next-theme">Next paper colour</button>
+    </div></div>
+  <div class="menu" data-menu="tools"><button class="menu-title" role="menuitem">Tools</button>
+    <div class="menu-panel" role="menu" hidden>
+      <button role="menuitem" data-act="forge">Forge files <kbd>Ctrl+Enter</kbd></button>
+      <hr>
+      <button role="menuitem" data-act="copy-clean">Copy clean Markdown <kbd>Alt+C</kbd></button>
+      <button role="menuitem" data-act="copy-full">Copy full document</button>
+      <button role="menuitem" data-act="copy-sources">Copy sources only</button>
+      <button role="menuitem" data-act="copy-prompt">Copy as AI prompt</button>
+      <hr>
+      <button role="menuitem" data-act="clear-lexicon">Clear custom dictionary</button>
+    </div></div>
+  <div class="menu" data-menu="settings"><button class="menu-title" id="settingsTitle" role="menuitem">Settings</button>
+    <div class="menu-panel settings-panel" id="settingsPanel" hidden>
+      <h4>Spelling</h4>
+      <label class="srow">Spell check<select data-pref="spell_mode"><option value="review">Ask me</option><option value="auto">Auto-fix</option><option value="off">Off</option></select></label>
+      <label class="srow">Auto-fix while typing<input type="checkbox" data-pref="auto_fix_typing"></label>
+      <label class="srow">Show medium-confidence hints<input type="checkbox" data-pref="show_medium_spell"></label>
+      <h4>Copy &amp; tokens</h4>
+      <label class="srow">Default copy<select data-pref="copy_mode"><option value="clean">Clean (no YAML / diagnostics)</option><option value="full">Full document</option><option value="sources">Sources only</option><option value="prompt">AI prompt wrapper</option></select></label>
+      <label class="srow">Strip YAML header on copy<input type="checkbox" data-pref="strip_frontmatter_copy"></label>
+      <label class="srow">Strip diagnostics on copy<input type="checkbox" data-pref="strip_diagnostics_copy"></label>
+      <label class="srow">Auto-copy after drop / paste / Forge<input type="checkbox" data-pref="auto_copy_on_forge"></label>
+      <h4>Intake</h4>
+      <label class="srow">Forge automatically on drop / paste<input type="checkbox" data-pref="auto_forge"></label>
+      <label class="srow">Scrub secrets &amp; user paths<input type="checkbox" data-pref="scrub"></label>
+      <label class="srow">Normalize smart quotes &amp; dashes<input type="checkbox" data-pref="normalize_punctuation"></label>
+      <label class="srow">Max files per batch<select data-pref="max_files" data-num="1"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option></select></label>
+      <label class="srow">Default view<select data-pref="default_view"><option value="markdown">Markdown</option><option value="split">Split</option><option value="preview">Preview</option><option value="diagnostics">Diagnostics</option></select></label>
+      <h4>Workspace</h4>
+      <label class="srow">Font<select data-pref="font"><option value="system">System</option><option value="editorial">Editorial</option><option value="mono">Mono</option></select></label>
+      <label class="srow">Editor font size<select data-pref="editor_font_size" data-num="1"><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option></select></label>
+      <label class="srow">Word wrap<input type="checkbox" data-pref="word_wrap"></label>
+      <label class="srow">Issues dock under the editor<input type="checkbox" data-pref="show_issues_dock"></label>
+      <label class="srow">Files sidebar<input type="checkbox" data-pref="show_sidebar"></label>
+      <label class="srow">Inspector<input type="checkbox" data-pref="show_inspector"></label>
+      <label class="srow">Show toasts<input type="checkbox" data-pref="show_toasts"></label>
+      <div class="srow"><button class="ghost" data-act="reset-settings">Reset all settings</button></div>
+    </div></div>
+</header>
+
+<header class="toolbar">
+  <div class="segmented" role="tablist" id="viewSeg">
+    <button class="seg on" data-view="markdown">Markdown</button>
+    <button class="seg" data-view="split">Split</button>
+    <button class="seg" data-view="preview">Preview</button>
+    <button class="seg" data-view="diagnostics">Diagnostics</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="split-btn">
+    <button class="pill primary" id="copyMainBtn" disabled>Copy Clean</button><button class="pill primary caret" id="copyModeBtn" aria-label="Copy options" disabled>▾</button>
+    <div class="dropdown" id="copyMenu" role="menu" hidden>
+      <button role="menuitem" data-act="copy-clean">Copy clean (no YAML / diagnostics)</button>
+      <button role="menuitem" data-act="copy-full">Copy full document</button>
+      <button role="menuitem" data-act="copy-sources">Copy sources only</button>
+      <button role="menuitem" data-act="copy-prompt">Copy as AI prompt</button>
+    </div>
+  </div>
+  <button class="ghost" id="saveBtn" disabled>Save .md</button>
+  <label class="ctl">Preset
+    <select id="preset">
+      <option value="ai-intake">AI Intake</option>
+      <option value="sprint-spec">Sprint Spec</option>
+      <option value="executive-reader">Executive</option>
+      <option value="obsidian-note">Obsidian</option>
+    </select>
+  </label>
+  <label class="ctl">Code
+    <select id="lod"><option value="full">Full</option><option value="lod1">LOD-1 AST</option></select>
+  </label>
+  <div class="menu-wrap">
+    <button class="ghost surface-btn" id="surfaceBtn" title="Paper colour"><span class="dot" id="surfaceDot"></span><span id="surfaceName">Obsidian</span> ▾</button>
+    <div class="surface-menu" id="surfaceMenu" hidden></div>
+  </div>
+  <button class="ghost" id="gearBtn" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="drop" id="drop" tabindex="0">
+      <div class="drop-inner">
+        <div class="drop-title">Drop anything, anywhere</div>
+        <div class="drop-sub">Docs, code, Word, PowerPoint, Excel, zip, PDF, .sqlite3, .agp.png</div>
+        <div class="row"><button class="pill" id="pickBtn">Choose files</button><button class="pill" id="pasteBtn">Paste</button></div>
+      </div>
+    </div>
+    <input type="file" id="picker" multiple hidden>
+    <ul class="files" id="fileList"></ul>
+    <button class="pill primary wide" id="forgeBtn" disabled>Forge Markdown</button>
+    <button class="ghost wide" id="clearBtn" disabled>Clear files</button>
+    <p class="note" id="modeNote"></p>
+  </aside>
+
+  <main class="canvas" id="canvas">
+    <section class="pane on" id="paneMarkdown">
+      <textarea id="mdOut" spellcheck="false" placeholder="Drop files anywhere, paste text, or press Ctrl+V. Forged Markdown appears here."></textarea>
+      <div class="dock" id="makerDock"></div>
+    </section>
+    <section class="pane" id="panePreview"><article id="mdPreview" class="prose"></article></section>
+    <section class="pane" id="paneDiagnostics"><div id="diagList"></div></section>
+  </main>
+
+  <aside class="inspector" id="inspector">
+    <h3>AI Intake Variables</h3>
+    <div id="varTable" class="muted">Nothing forged yet.</div>
+    <h3>Gates</h3>
+    <div class="badges" id="badges"></div>
+    <div class="metric"><span id="tokCount">0</span><small>est. tokens</small></div>
+    <div class="muted" id="saveBadge"></div>
+    <div class="actions">
+      <button class="ghost wide" id="plateBtn" disabled>Export .agp.png plate</button>
+      <button class="ghost wide" id="htmlBtn" disabled>Export offline .html</button>
+    </div>
+  </aside>
+</div>
+
+<div class="drop-overlay" id="dropOverlay" hidden><div class="drop-overlay-card">Drop to forge</div></div>
+<div class="ctx" id="ctxMenu" role="menu" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
