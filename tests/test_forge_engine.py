@@ -233,13 +233,19 @@ class LiveEditorTests(unittest.TestCase):
         res = normalizer.forge([b64("a.md", "He said \u201chi\u201d \u2014 ok\n")], normalize_punctuation=False)
         self.assertIn("\u201chi\u201d", res["markdown"])
 
-    def test_v23_ctx_menu_guard_and_win32_identity(self):
-        import ctypes
-        import importlib.util
+    def test_v23_ctx_menu_guard(self):
         root = Path(__file__).resolve().parent.parent
         js = (root / "ui" / "app.js").read_text(encoding="utf-8")
         self.assertIn("if (t.closest('#ctxMenu'))", js)
         self.assertLess(js.index("if (t.closest('#ctxMenu'))"), js.index("ctx.hidden = true;", js.index("document.addEventListener('mousedown'")))
+
+    # app.py is the Windows desktop shell: it loads msvcrt and kernel32/user32/shell32
+    # at import time, so it can only be imported on Windows.
+    @unittest.skipUnless(sys.platform == "win32", "app.py is the Windows desktop shell")
+    def test_v23_win32_identity(self):
+        import ctypes
+        import importlib.util
+        root = Path(__file__).resolve().parent.parent
         spec = importlib.util.spec_from_file_location("forge_app", root / "app.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
